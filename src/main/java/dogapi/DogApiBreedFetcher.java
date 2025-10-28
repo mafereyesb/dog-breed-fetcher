@@ -35,7 +35,7 @@ public class DogApiBreedFetcher implements BreedFetcher {
             String body = response.body().toString();
             JSONObject jsonObject = new JSONObject(body);
             if (!jsonObject.getString("status").equals("ok")) {
-                throw new BreedNotFoundException(("Failed to find breed: " + breed));
+                throw new BreedNotFoundException(("Failed to fetch breed: " + breed));
             }
             JSONArray subBreeds = jsonObject.getJSONArray("sub-breeds");
             List<String> subBreedList = new ArrayList<>();
@@ -45,6 +45,6 @@ public class DogApiBreedFetcher implements BreedFetcher {
 
             return subBreedList;
         }
-        catch (IOException e) { throw new BreedNotFoundException(("Failed to find breed data: " + e.getMessage())); }
+        catch (IOException e) { throw new BreedNotFoundException(("Failed to fetch breed data: " + e.getMessage())); }
     }
 }
